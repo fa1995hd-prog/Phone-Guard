@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        ==========================================================================
+        الصلاحيات أدناه هي فقط ما تم تحديده رسميًا كضروري في PHASE 3، وفق التحقق
+        المباشر من صفحة "Foreground service types" في developer.android.com.
+        لا صلاحيات زائدة (مبدأ الحد الأدنى المطلوب في المواصفات، القسم 28-29).
+
+        ملاحظة مهمة جدًا:
+        - لا نطلب ACCESS_BACKGROUND_LOCATION: قرار معماري (PHASE 2 Review) — لأن
+          ProtectionMonitoringService تبدأ فقط بينما التطبيق بالمقدمة، ولا نحاول
+          إطلاقًا بدء foreground service من الخلفية (Android يمنع ذلك أساسًا
+          لخدمات الكاميرا/الموقع). لو احتجنا هذه الصلاحية لاحقًا لسبب مبرر فعليًا
+          سيُضاف كقرار موثّق منفصل، وليس افتراضيًا.
+        ==========================================================================
+    -->
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!--
+        تصحيح مهم: BIND_DEVICE_ADMIN ليست صلاحية يطلبها التطبيق عبر <uses-permission>؛
+        فهي صلاحية على مستوى النظام (system-level) تُفرض فقط على إعلان <receiver>
+        نفسه (android:permission في عنصر receiver أدناه)، بما يضمن أن النظام وحده
+        (وليس أي تطبيق آخر) قادر على استدعاء DeviceAdminReceiver الخاص بنا.
+        لذلك تم حذف uses-permission الخاطئة هنا (كانت موجودة في مسودة سابقة).
+    -->
+
+    <!--
+        يشترط الجهاز وجود كاميرا، لكن لا نجعلها required=true بشكل قاطع
+        حتى لا يُستبعد التطبيق من أجهزة بلا كاميرا فعلية على Google Play دون داعٍ؛
+        سيُعاد تقييم هذا القرار في PHASE 8 (Camera/Evidence) بعد فحص القدرات الفعلية.
+    -->
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+
+    <application
+        android:name=".PhoneGuardApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PhoneGuard"
+        android:networkSecurityConfig="@xml/network_security_config">
+
+        <activity
+            android:name=".presentation.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.PhoneGuard">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            ProtectionMonitoringService — الخدمة الدائمة (القسم ب في مراجعة الخلفية).
+            تُعلن بنوعين مدمجين: camera + location، وفق التوثيق الرسمي.
+            لا تُبدأ هذه الخدمة إلا بينما التطبيق في المقدمة (منطق PHASE 8/9).
+        -->
+        <service
+            android:name=".services.ProtectionMonitoringService"
+            android:exported="false"
+            android:foregroundServiceType="camera|location" />
+
+        <!--
+            DeviceAdminReceiver — الحد الأدنى المطلوب فقط (القسم 26-27 من المواصفات).
+            uses-policies ستُحدَّد بدقة في device_admin_receiver.xml (PHASE 6).
+        -->
+        <receiver
+            android:name=".deviceadmin.PhoneGuardDeviceAdminReceiver"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_receiver" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            مراقبة Airplane Mode — Broadcast ضمني مستثنى رسميًا من قيود Android 8+
+            (Implicit Broadcast Exceptions)، لذلك التسجيل عبر Manifest مسموح.
+            التفعيل الفعلي مشروط بموافقة المستخدم من الإعدادات (القسم 25).
+        -->
+        <receiver
+            android:name=".core.AirplaneModeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.AIRPLANE_MODE" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

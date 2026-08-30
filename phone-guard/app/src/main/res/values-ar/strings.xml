@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        اسم التطبيق (Brand Name) يبقى بدون ترجمة عادةً.
+        بقية النصوص العربية (Onboarding, Dashboard, Settings...) ستُضاف
+        تدريجيًا في PHASE 5 وما بعدها، مع كل شاشة عند بنائها فعليًا،
+        بدل وضعها الآن دفعة واحدة بلا سياق برمجي مرتبط بها.
+    -->
+    <string name="app_name">Phone Guard</string>
+</resources>

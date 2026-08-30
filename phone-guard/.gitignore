@@ -1,0 +1,14 @@
+*.iml
+.gradle/
+/local.properties
+.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.hprof
+/app/build
+# ملاحظة: gradle-wrapper.jar لا يُستثنى هنا عمدًا؛ يجب أن يبقى ضمن المشروع
+# ليعمل ./gradlew فعليًا لدى أي شخص يستنسخ المشروع بدون الحاجة لتثبيت Gradle يدويًا.

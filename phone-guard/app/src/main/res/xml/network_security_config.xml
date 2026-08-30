@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    منع أي اتصال HTTP غير مشفّر افتراضيًا في كل النطاقات (base-config).
+    التطبيق لا يحتاج فعليًا أي اتصال cleartext: Gmail API وGoogle OAuth
+    كلاهما HTTPS فقط. هذا يتماشى مع قسم الأمان (29) في المواصفات.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

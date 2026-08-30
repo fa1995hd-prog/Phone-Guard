@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    أيقونة مؤقتة جدًا (درع مبسّط) لغرض بناء الهيكل فقط. الأيقونة النهائية
+    الاحترافية ستُصمَّم ضمن Design System الكامل في PHASE 17، وليست جزءًا
+    من الهيكل الأساسي.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#4FA8E0"
+        android:pathData="M54,20 L80,32 V56 C80,74 68,86 54,92 C40,86 28,74 28,56 V32 Z" />
+</vector>

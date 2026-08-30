@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        تصحيح: "Theme.Material3.DayNight.NoActionBar" يتطلب مكتبة
+        com.google.android.material (Material Components الكلاسيكية) التي لم
+        نضفها في libs.versions.toml لأننا نستخدم Compose Material3 بالكامل
+        (ولا حاجة فعلية لمكتبة الـ Views الكلاسيكية في هذا المشروع).
+        لذلك نعتمد هنا على ثيم النظام الأساسي مباشرة (بلا أي Dependency إضافي)
+        كموضوع إقلاع (launch theme) فقط؛ الثيم الفعلي الكامل يُبنى داخل Compose
+        نفسه (PhoneGuardTheme.kt) في PHASE 17.
+    -->
+    <style name="Theme.PhoneGuard" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/phoneguard_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

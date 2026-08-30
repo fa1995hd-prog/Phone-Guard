@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        هذه ألوان أساسية مؤقتة فقط لضمان بناء المشروع الهيكلي (Skeleton).
+        Design System الكامل (Colors/Typography/Spacing/Shapes) سيُبنى بشكل
+        مركزي ومقصود في PHASE 17 (UI/UX refinement) وفق القسم 34 من المواصفات،
+        وليس الآن بشكل عشوائي.
+    -->
+    <color name="phoneguard_primary">#1B3A5C</color>
+    <color name="phoneguard_on_primary">#FFFFFF</color>
+    <color name="phoneguard_background">#0E1621</color>
+    <color name="phoneguard_surface">#152233</color>
+</resources>

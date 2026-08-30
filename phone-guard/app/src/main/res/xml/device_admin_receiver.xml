@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    الحد الأدنى فقط من السياسات، وفق القسم 26 من المواصفات:
+    "استخدم Device Admin بالحد الأدنى المطلوب... لا تطلب سياسات غير ضرورية."
+
+    watch-login مطلوبة لاستقبال onPasswordFailed()/onPasswordSucceeded() الخاصة
+    بقفل الجهاز الحقيقي (القسم 27). لا نطلب أي سياسة أخرى (مثل wipe-data الكامل،
+    أو تشفير التخزين، أو تقييد الكاميرا) لأنها غير مذكورة كمتطلب فعلي.
+-->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <watch-login />
+    </uses-policies>
+</device-admin>
